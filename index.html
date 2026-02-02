@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Image Click Action</title>
+
+<style>
+body {
+  background:#0b0f14;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.box {
+  position:relative;
+  width:400px;
+  cursor:pointer;
+}
+
+.box img {
+  width:100%;
+  border-radius:12px;
+  box-shadow:0 0 30px rgba(0,0,0,0.7);
+}
+</style>
+</head>
+<body>
+
+<div class="box" onclick="playMusic(); fakeDownload();">
+  <img src="imag/RequestProGuild.png">
+</div>
+
+<audio id="music">
+  <source src="mp3/__وقل رب أعوذ بك من همزات الشياطين - محمد اللحيدان_.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function playMusic() {
+  const audio = document.getElementById("music");
+  audio.play();
+}
+
+function fakeDownload() {
+  const content = "This is a fake extracted file.\nNo real data here.";
+  const blob = new Blob([content], { type: "text/plain" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "https://poxel.io#749AK3";
+  a.click();
+}
+</script>
+
+</body>
+</html>
+
+
